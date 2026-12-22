@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>큐티 스도쿠 (Qtie Sudoku)</title>
+<meta name="description" content="큐티 스도쿠(Qtie Sudoku)는 인터넷 없이도 플레이할 수 있는 Android용 스도쿠 앱입니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b4a8c'/%3E%3Cg fill='%23fff'%3E%3Crect x='6' y='6' width='5.5' height='5.5' rx='1'/%3E%3Crect x='13.25' y='6' width='5.5' height='5.5' rx='1' opacity='.45'/%3E%3Crect x='20.5' y='6' width='5.5' height='5.5' rx='1'/%3E%3Crect x='6' y='13.25' width='5.5' height='5.5' rx='1' opacity='.45'/%3E%3Crect x='13.25' y='13.25' width='5.5' height='5.5' rx='1'/%3E%3Crect x='20.5' y='13.25' width='5.5' height='5.5' rx='1' opacity='.45'/%3E%3Crect x='6' y='20.5' width='5.5' height='5.5' rx='1'/%3E%3Crect x='13.25' y='20.5' width='5.5' height='5.5' rx='1' opacity='.45'/%3E%3Crect x='20.5' y='20.5' width='5.5' height='5.5' rx='1'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{--fg:#1b1f2a;--bg:#fff;--muted:#555;--line:#d9dde6;--link:#1a56c4;--mark:#2b4a8c;--chip:#f1f4fa}
+@media(prefers-color-scheme:dark){:root{--fg:#e6e9f0;--bg:#12151c;--muted:#aab;--line:#394152;--link:#8fb4ff;--mark:#5f83cf;--chip:#1d2330}}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;max-width:760px;margin:0 auto;padding:32px 16px 64px;line-height:1.65;color:var(--fg);background:var(--bg);word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--link)}
+header{display:flex;gap:16px;align-items:center;margin-bottom:8px}
+header svg{flex:none;width:56px;height:56px}
+h1{font-size:1.7rem;line-height:1.25;margin:0}
+h1 span{display:block;font-size:1rem;font-weight:500;color:var(--muted)}
+h2{font-size:1.15rem;margin:2rem 0 .5rem;border-bottom:1px solid var(--line);padding-bottom:4px}
+.lead{font-size:1.08rem;margin:.75rem 0 .5rem}
+.meta{color:var(--muted);font-size:.9rem;margin:.25rem 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:.75rem 0 0;list-style:none}
+.chips li{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.85rem}
+ul.features{padding-left:1.15rem;margin:.5rem 0}
+ul.features li{margin:.35rem 0}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0 0}
+footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+footer p{margin:.3rem 0}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="12" fill="var(--mark)"/><g fill="#fff"><rect x="10" y="10" width="10" height="10" rx="2"/><rect x="23" y="10" width="10" height="10" rx="2" opacity=".45"/><rect x="36" y="10" width="10" height="10" rx="2"/><rect x="10" y="23" width="10" height="10" rx="2" opacity=".45"/><rect x="23" y="23" width="10" height="10" rx="2"/><rect x="36" y="23" width="10" height="10" rx="2" opacity=".45"/><rect x="10" y="36" width="10" height="10" rx="2"/><rect x="23" y="36" width="10" height="10" rx="2" opacity=".45"/><rect x="36" y="36" width="10" height="10" rx="2"/></g></svg>
+<h1>큐티 스도쿠<span lang="en">Qtie Sudoku</span></h1>
+</header>
+<p class="lead">인터넷 없이도 플레이할 수 있는 Android용 스도쿠 앱입니다.</p>
+<ul class="chips">
+<li><a href="../index.html">개발자 qtieware</a></li>
+<li>Android 7.0 이상</li>
+<li>Google Play 출시 준비 중</li>
+<li><a href="#en" lang="en">English</a></li>
+</ul>
+
+<h2>앱 소개</h2>
+<p>난이도를 고르면 매번 다른 문제가 만들어집니다. 막히면 단계별 풀이 보기로 다음 단계를 확인하고, 확신이 없는 숫자는 시뮬레이션에서 따로 시험해 볼 수 있습니다. 하던 판은 자동으로 저장됩니다.</p>
+
+<h2>주요 기능</h2>
+<ul class="features">
+<li><strong>매번 다른 문제 생성</strong> — 초보자부터 레전드까지 8단계 난이도가 있습니다. 모든 문제는 앱의 기법 사전과 튜토리얼에서 다루는 기법으로 풀리도록 만들었습니다.</li>
+<li><strong>단계별 풀이 보기(힌트)</strong> — 지금 보드에서 다음 단계를 어떤 기법으로 푸는지 이유와 함께 보여 줍니다.</li>
+<li><strong>기법 사전과 튜토리얼</strong> — 32가지 기법 설명과 22단계 연습 레슨이 있습니다.</li>
+<li><strong>시뮬레이션과 보조 도구</strong> — 실제 게임과 따로 숫자를 시험하고, 후보 컬러링·후보 필터·링크 표시·가정 전파를 쓸 수 있습니다.</li>
+<li><strong>메모와 입력</strong> — 후보 메모, 빠른 연필, 숫자를 먼저 고르는 라이팅 모드, 되돌리기를 지원합니다.</li>
+<li><strong>기록과 백업</strong> — 난이도별 기록과 통계, 백업 파일 내보내기, Google Play 게임즈 클라우드 저장(직접 누를 때만)을 지원합니다.</li>
+</ul>
+
+<h2>광고와 인앱 구매</h2>
+<p>게임 화면 위쪽에 배너 광고(Google AdMob)가 표시되고 홈 화면에는 광고가 없습니다. 보상형 광고는 사용자가 직접 선택할 때만 나옵니다. 힌트와 풀이 보기에는 「보기권」을 쓰며, 처음 설치하면 10장이 있고 모자라면 보상형 광고를 직접 선택해 볼 때 얻습니다.</p>
+<p>인앱 상품 「프로」를 한 번 구매하면 광고가 사라지고, 보기권과 빠른 연필을 제한 없이 쓸 수 있으며, 실수 제한을 끌 수 있습니다. 광고 표시, 구매, 클라우드 저장에는 인터넷 연결이 사용됩니다.</p>
+
+<h2>개인정보</h2>
+<p>앱 계정이 필요 없고 개발자는 서버를 운영하지 않습니다. 광고 SDK 등 Google 서비스가 처리하는 정보는 개인정보처리방침에 적혀 있습니다.</p>
+<p><a href="privacy/ko.html">개인정보처리방침 (한국어)</a> · <a href="privacy/en.html" lang="en">Privacy Policy (English)</a></p>
+
+<h2>문의</h2>
+<p><a href="mailto:qtieware@gmail.com">qtieware@gmail.com</a></p>
+
+<hr>
+<section id="en" lang="en">
+<h2>Qtie Sudoku</h2>
+<p class="lead">A Sudoku app for Android that you can play without an internet connection.</p>
+<p class="meta">Developer: <a href="../index.html">qtieware</a> · Android 7.0 or later · Coming to Google Play</p>
+<p>Pick a difficulty and get a different puzzle every time. When you are stuck, the step-by-step solution shows the next step, and you can try uncertain digits in a separate simulation. Games save automatically.</p>
+
+<h2>Features</h2>
+<ul class="features">
+<li><strong>A different puzzle every time</strong> — 8 difficulty levels, Beginner to Legend. Every puzzle is built to be solvable with the techniques covered in the app's dictionary and tutorial.</li>
+<li><strong>Step-by-step solution (hint)</strong> — shows which technique solves the next step on your board, and why.</li>
+<li><strong>Technique dictionary and tutorial</strong> — 32 techniques explained, plus 22 practice lessons.</li>
+<li><strong>Simulation and assist tools</strong> — try digits apart from the real game, with candidate coloring, a candidate filter, links and what-if.</li>
+<li><strong>Notes and input</strong> — candidate notes, Fast Pencil, number-first Lightning mode and undo.</li>
+<li><strong>History and backup</strong> — records and stats for each level, backup files, and Google Play Games cloud save (only when you tap it).</li>
+</ul>
+
+<h2>Ads and in-app purchase</h2>
+<p>A banner ad (Google AdMob) appears at the top of the game screen; the home screen has none. Rewarded ads play only when you choose to watch one. Hints and solutions use view tickets: you start with 10 and earn more by choosing to watch a rewarded ad.</p>
+<p>The one-time in-app item "Pro" removes ads, gives unlimited view tickets and Fast Pencil, and lets you turn the mistake limit off. Ads, purchases and cloud saving use the internet.</p>
+
+<h2>Privacy</h2>
+<p>No account is needed and the developer runs no server. Information processed by Google services such as the ad SDK is described in the privacy policy.</p>
+<p><a href="privacy/en.html">Privacy Policy (English)</a> · <a href="privacy/ko.html" lang="ko">개인정보처리방침 (한국어)</a></p>
+
+<h2>Contact</h2>
+<p><a href="mailto:qtieware@gmail.com">qtieware@gmail.com</a></p>
+</section>
+
+<footer>
+<p>이 사이트는 쿠키, 추적 코드, 외부 스크립트를 쓰지 않습니다. 호스팅 서비스인 GitHub Pages는 보안 목적으로 방문자의 IP 주소를 기록합니다.</p>
+<p lang="en">This site uses no cookies, trackers or external scripts. Its host, GitHub Pages, logs visitor IP addresses for security purposes.</p>
+<p lang="en">Google Play and Android are trademarks of Google LLC.</p>
+</footer>
+</body>
+</html>
